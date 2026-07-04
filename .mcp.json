@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "playwright-evalhub-tutor": {
+            "command": "npx",
+            "args": [
+                "@playwright/mcp@latest",
+                "--isolated"
+            ]
+        }
+    }
+}
