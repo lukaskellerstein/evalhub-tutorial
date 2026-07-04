@@ -1,0 +1,8 @@
+[project]
+name = "evalhub-tutorial-L1-M2-first-evaluation"
+version = "0.1.0"
+description = "Your First Evaluation — run benchmarks against a model with EvalHub"
+requires-python = ">=3.10"
+
+[project.dependencies]
+eval-hub-sdk = ">=0.1"

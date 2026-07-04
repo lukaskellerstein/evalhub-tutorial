@@ -1,0 +1,6 @@
+[project]
+name = "evalhub-tutorial-L2-M2-immutability-audit-trail"
+version = "0.1.0"
+description = "Immutability and Audit Trail"
+requires-python = ">=3.10"
+dependencies = ["eval-hub-sdk>=0.1"]

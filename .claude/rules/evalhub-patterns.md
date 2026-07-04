@@ -18,8 +18,14 @@
 - Two-layer Kubernetes control plane:
   - Layer 1: EvalHub manages evaluation lifecycle (create, schedule, track)
   - Layer 2: Kubernetes manages pod execution (scheduling, resources, cleanup)
-- Built-in providers: `lm_evaluation_harness`, `garak`, `guidellm`, `lighteval`, `ibm-clear`
+- Built-in providers: `lm_evaluation_harness`, `garak`, `guidellm`, `lighteval`
+- Contrib adapters: `ragas`, `mteb`, `ibm-clear`
 - Deployment: component of TrustyAI stack on OpenShift AI (`trustyai.managementState: Managed`)
+- MCP Server mode: expose EvalHub as an MCP tool provider
+  - Agents can trigger evaluations, check results, and manage collections via MCP
+  - Enables AI-driven evaluation workflows (agent decides when to evaluate)
+- REST API endpoints: `/api/v1/evaluations`, `/api/v1/benchmarks`, `/api/v1/collections`
+- Server configuration: SQLite (dev) vs PostgreSQL (production), MLflow connection, Prometheus metrics endpoint
 
 #### Running Evaluations (L1-M2)
 - **Benchmark**: a specific test (e.g., MMLU, HumanEval)
@@ -54,7 +60,15 @@
 - Kueue integration for GPU scheduling and fair sharing
 - Connecting to protected model servers (Authorino, API keys)
 - OCI artifacts for immutable audit trail
-- Agent and RAG evaluation via RAGAS and custom BYOF providers
+- Prometheus metrics: evaluation run counts, durations, pass rates
+- Grafana dashboards for evaluation trends
+- Agent and RAG evaluation:
+  - RAGAS as a contrib adapter for RAG pipeline evaluation
+  - Key RAGAS metrics: context relevance, faithfulness, answer correctness, context recall/precision, answer relevance
+  - RAGAS evaluation datasets: question + context + answer + ground truth
+  - Custom BYOF provider for agent task completion and tool calling accuracy
+  - EvalHub MCP server integration: agents triggering their own evaluations
+  - Combined model + RAG + agent evaluation collections
 
 ## SDK Client Pattern
 

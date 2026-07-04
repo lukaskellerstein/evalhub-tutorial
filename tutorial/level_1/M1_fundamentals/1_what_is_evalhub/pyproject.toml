@@ -1,0 +1,6 @@
+[project]
+name = "evalhub-tutorial-L1-M1-what-is-evalhub"
+version = "0.1.0"
+description = "What is EvalHub? Architecture Overview"
+requires-python = ">=3.10"
+dependencies = ["eval-hub-sdk>=0.1"]

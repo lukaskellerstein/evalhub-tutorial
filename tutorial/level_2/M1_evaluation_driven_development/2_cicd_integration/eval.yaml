@@ -1,0 +1,18 @@
+name: "ci-evaluation"
+model:
+  url: "${MODEL_URL}"
+  name: "${MODEL_NAME}"
+benchmarks:
+  - id: mmlu
+    provider_id: lm_evaluation_harness
+    parameters:
+      num_fewshot: 5
+  - id: hellaswag
+    provider_id: lm_evaluation_harness
+experiment:
+  name: "ci-evaluation"
+  tags:
+    - key: "trigger"
+      value: "pull-request"
+    - key: "commit"
+      value: "${GITHUB_SHA}"

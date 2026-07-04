@@ -31,6 +31,7 @@ Always consult these sources when building lessons. Do NOT guess at APIs — rea
 - **GuideLLM** (inference performance): https://github.com/neuralmagic/guidellm
 - **LightEval**: https://github.com/huggingface/lighteval
 - **RAGAS** (RAG evaluation, contrib): https://docs.ragas.io/
+- **MTEB** (Massive Text Embedding Benchmark, contrib): https://github.com/embeddings-benchmark/mteb
 
 ## Experiment Tracking
 - **MLflow**: https://mlflow.org/docs/latest/

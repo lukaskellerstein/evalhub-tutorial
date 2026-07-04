@@ -1,0 +1,6 @@
+[project]
+name = "evalhub-tutorial-L2-M1-edd-workflow"
+version = "0.1.0"
+description = "Evaluation-Driven Development Workflow"
+requires-python = ">=3.10"
+dependencies = ["eval-hub-sdk>=0.1"]
