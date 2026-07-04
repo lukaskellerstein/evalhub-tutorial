@@ -1,0 +1,6 @@
+[project]
+name = "evalhub-tutorial-L2-M2-protected-model-servers"
+version = "0.1.0"
+description = "Connecting to Protected Model Servers"
+requires-python = ">=3.10"
+dependencies = ["eval-hub-sdk>=0.1"]

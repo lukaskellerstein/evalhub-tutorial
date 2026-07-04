@@ -1,0 +1,42 @@
+services:
+  evalhub-server:
+    image: ghcr.io/eval-hub/eval-hub:latest
+    ports:
+      - "8080:8080"
+    environment:
+      EVALHUB_DB_DRIVER: sqlite
+      EVALHUB_DB_DSN: /data/evalhub.db
+      EVALHUB_MLFLOW_TRACKING_URI: http://mlflow:5000
+      EVALHUB_LOG_LEVEL: info
+    volumes:
+      - evalhub-data:/data
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.18.0
+    ports:
+      - "5000:5000"
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri sqlite:///mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+    volumes:
+      - mlflow-data:/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  evalhub-data:
+  mlflow-data:

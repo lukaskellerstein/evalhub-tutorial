@@ -1,0 +1,8 @@
+[project]
+name = "evalhub-tutorial-L1-M4-custom-benchmark-providers"
+version = "0.1.0"
+description = "Custom Benchmark Providers (BYOF) -- extend EvalHub with your own evaluation framework"
+requires-python = ">=3.10"
+
+[project.dependencies]
+eval-hub-sdk = ">=0.1"

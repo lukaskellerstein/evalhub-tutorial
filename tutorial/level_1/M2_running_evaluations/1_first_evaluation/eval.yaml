@@ -1,0 +1,11 @@
+name: "first-evaluation"
+model:
+  url: "http://localhost:8000/v1"
+  name: "my-model"
+benchmarks:
+  - id: mmlu
+    provider_id: lm_evaluation_harness
+    parameters:
+      num_fewshot: 5
+  - id: hellaswag
+    provider_id: lm_evaluation_harness

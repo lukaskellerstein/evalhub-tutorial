@@ -1,0 +1,6 @@
+[project]
+name = "evalhub-tutorial-L2-M2-agent-rag-evaluation"
+version = "0.1.0"
+description = "Agent and RAG Evaluation"
+requires-python = ">=3.10"
+dependencies = ["eval-hub-sdk>=0.1"]

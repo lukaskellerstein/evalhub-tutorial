@@ -5,8 +5,8 @@
 This is a two-level tutorial for EvalHub — the open-source, framework-agnostic evaluation control plane for AI models, RAG pipelines, and agentic workflows. EvalHub orchestrates evaluation frameworks (lm-evaluation-harness, RAGAS, Garak, GuideLLM, LightEval), tracks results via MLflow, and runs natively on Kubernetes/OpenShift.
 
 The tutorial is structured in two progressive levels:
-- **Level 1 — Essentials**: Understand EvalHub, run evaluations, create collections, build a custom provider via BYOF (~6-7 hours).
-- **Level 2 — Practitioner**: Evaluation-Driven Development, CI/CD integration, Kueue scaling, production workflows (~4-5 hours).
+- **Level 1 — Essentials**: Understand EvalHub, run evaluations, create collections, build a custom provider via BYOF (~6-8 hours).
+- **Level 2 — Practitioner**: Evaluation-Driven Development, CI/CD integration, Kueue scaling, production workflows (~5-6 hours).
 
 The full syllabus lives in `syllabus.md` — always consult it for module structure, lesson topics, deliverables, and time estimates before creating or modifying any lesson.
 
@@ -23,11 +23,14 @@ The full syllabus lives in `syllabus.md` — always consult it for module struct
   - **Garak**: adversarial probing and vulnerability scanning
   - **GuideLLM**: inference performance benchmarking (latency, throughput)
   - **LightEval**: lightweight evaluation framework
-  - **IBM CLEAR**: contrib adapter
+  - **Contrib adapters**: RAGAS, MTEB, IBM CLEAR
 - **Tracking**: MLflow (experiment tracking, result storage)
 - **Storage**: SQLite (dev), PostgreSQL (production)
 - **Scheduling**: Kueue (GPU-aware workload management)
 - **Artifacts**: OCI images (immutable audit trail)
+- **MCP Server mode**: EvalHub exposed as an MCP tool provider for agent-driven evaluation workflows
+- **REST API**: `/api/v1/evaluations`, `/api/v1/benchmarks`, `/api/v1/collections`
+- **Metrics**: Prometheus metrics endpoint for evaluation run counts, durations, pass rates
 
 ## Project Layout
 

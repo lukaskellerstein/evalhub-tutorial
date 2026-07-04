@@ -1,0 +1,8 @@
+[project]
+name = "evalhub-tutorial-L1-M2-comparing-models"
+version = "0.1.0"
+description = "Comparing Models and Versions — evaluate multiple models side by side"
+requires-python = ">=3.10"
+
+[project.dependencies]
+eval-hub-sdk = ">=0.1"

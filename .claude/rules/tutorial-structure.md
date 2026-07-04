@@ -9,7 +9,7 @@ globs: ["tutorial/**"]
 The tutorial is organized in two progressive levels:
 
 - **`tutorial/level_1/`** — Essentials: understand EvalHub, run evaluations, create collections, build custom providers via BYOF (~6-7 hours)
-- **`tutorial/level_2/`** — Practitioner: Evaluation-Driven Development, CI/CD integration, Kueue scaling, production workflows (~4-5 hours)
+- **`tutorial/level_2/`** — Practitioner: Evaluation-Driven Development, CI/CD integration, Kueue scaling, production workflows (~5-6 hours)
 
 Always consult `syllabus.md` for the full module/lesson breakdown.
 
