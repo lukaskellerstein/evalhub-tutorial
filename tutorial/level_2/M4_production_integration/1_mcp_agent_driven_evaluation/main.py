@@ -113,10 +113,10 @@ def show_langchain_integration() -> None:
         '  })',
         '  tools = toolkit.get_tools()',
         '',
-        '  from langchain.agents import create_tool_calling_agent',
+        '  from langchain.agents import create_agent',
         '  from langchain_openai import ChatOpenAI',
         '  llm = ChatOpenAI(model="gpt-4o")',
-        '  agent = create_tool_calling_agent(llm, tools, prompt)',
+        '  agent = create_agent(llm, tools, system_prompt="Run evaluations.")',
     ]
     for line in code:
         print(f"  {line}")

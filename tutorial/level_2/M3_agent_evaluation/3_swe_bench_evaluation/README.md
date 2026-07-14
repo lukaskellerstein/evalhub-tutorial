@@ -84,8 +84,8 @@ def run_claude_agent(repo_dir: Path, problem_statement: str) -> str:
     return get_patch_from_diff(repo_dir)
 
 def run_langchain_agent(repo_dir: Path, problem_statement: str) -> str:
-    """Langgraph agent with Gemma4-E4B via LMStudio. Returns a diff."""
-    agent = create_react_agent(llm, tools)
+    """Langchain v1.0+ agent with Gemma4-E4B via LMStudio. Returns a diff."""
+    agent = create_agent(llm, tools, system_prompt="Fix the bug...")
     result = agent.invoke({"messages": [("human", prompt)]})
     return get_patch_from_diff(repo_dir)
 ```

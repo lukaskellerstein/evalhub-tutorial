@@ -6,8 +6,8 @@ requires-python = ">=3.10"
 dependencies = [
     "eval-hub-sdk>=0.1",
     "ragas>=0.2",
-    "langchain>=0.3",
-    "langchain-community>=0.3",
+    "langchain>=1.0",
+    "langchain-openai>=0.3",
     "langchain-qdrant>=0.2",
     "langchain-huggingface>=0.1",
     "qdrant-client>=1.12",

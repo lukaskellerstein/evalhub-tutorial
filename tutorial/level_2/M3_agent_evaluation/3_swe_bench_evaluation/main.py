@@ -155,10 +155,10 @@ def run_claude_agent(repo_dir: Path, problem_statement: str) -> str:
 
 
 def run_langchain_agent(repo_dir: Path, problem_statement: str) -> str:
-    """Run a Langchain/Langgraph agent to fix the issue. Returns a diff."""
-    from langchain_core.tools import tool as langchain_tool
+    """Run a Langchain v1.0+ agent to fix the issue. Returns a diff."""
+    from langchain.agents import create_agent
+    from langchain.tools import tool as langchain_tool
     from langchain_openai import ChatOpenAI
-    from langgraph.prebuilt import create_react_agent
 
     @langchain_tool
     def read_file(path: str) -> str:
@@ -207,20 +207,24 @@ def run_langchain_agent(repo_dir: Path, problem_statement: str) -> str:
         model=MODEL_NAME, temperature=0,
     )
     tools = [read_file, write_file, list_directory, run_shell]
-    agent = create_react_agent(llm, tools)
+    agent = create_agent(
+        llm, tools,
+        system_prompt=(
+            "You are a software engineer fixing a bug in a Python repository. "
+            "Read the relevant code, understand the issue, and make the minimal "
+            "fix. Only edit the files necessary to resolve the issue. "
+            "Do NOT modify test files."
+        ),
+    )
 
     prompt = (
         f"Fix the following issue in this repository:\n\n{problem_statement}\n\n"
         "The repository is already cloned locally. Use the tools to explore "
-        "the code and make the fix. Only edit the files necessary to resolve "
-        "the issue. Do NOT modify test files."
+        "the code and make the fix."
     )
 
     try:
-        result = agent.invoke(
-            {"messages": [("human", prompt)]},
-            config={"recursion_limit": 30},
-        )
+        result = agent.invoke({"messages": [("human", prompt)]})
     except Exception as e:
         print(f"    Langchain agent error: {e}")
         return ""

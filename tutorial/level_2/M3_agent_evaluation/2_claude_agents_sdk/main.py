@@ -149,7 +149,7 @@ class PrintCallbacks(JobCallbacks):
 
 # Reference scores from L2-M3.1 -- replace with your actual results.
 REFERENCE_SCORES: dict[str, dict[str, float]] = {
-    "Langchain ReAct": {"task_completion_rate": 0.83, "tool_accuracy": 0.83,
+    "Langchain":       {"task_completion_rate": 0.83, "tool_accuracy": 0.83,
                         "avg_steps": 1.5, "overall": 0.73},
     "Langgraph":       {"task_completion_rate": 0.83, "tool_accuracy": 1.00,
                         "avg_steps": 1.0, "overall": 0.82},

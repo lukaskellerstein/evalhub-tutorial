@@ -124,7 +124,7 @@ Cross-Framework Comparison
 ============================================================
   Framework             Completion  Tool Acc  Avg Steps  Overall
   ------------------------------------------------------------
-  Langchain ReAct              83%      83%       1.5     0.73
+  Langchain                    83%      83%       1.5     0.73
   Langgraph                    83%     100%       1.0     0.82
   Claude Agents SDK           100%     100%       1.0     0.90
 

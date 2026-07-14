@@ -5,8 +5,9 @@ description = "RAG Pipeline with Qdrant and Langchain"
 requires-python = ">=3.10"
 dependencies = [
     "eval-hub-sdk>=0.1",
-    "langchain>=0.3",
-    "langchain-community>=0.3",
+    "langchain>=1.0",
+    "langchain-openai>=0.3",
+    "langchain-text-splitters>=1.0",
     "langchain-qdrant>=0.2",
     "langchain-huggingface>=0.1",
     "qdrant-client>=1.12",

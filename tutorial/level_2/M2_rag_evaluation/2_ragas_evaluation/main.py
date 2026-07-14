@@ -131,7 +131,7 @@ class RagasEvalAdapter(FrameworkAdapter):
             status=AdapterJobStatus.RUNNING,
             phase=JobPhase.RUNNING_EVALUATION, progress=0.3))
 
-        from langchain_community.chat_models import ChatOpenAI
+        from langchain_openai import ChatOpenAI
         from langchain_huggingface import HuggingFaceEmbeddings
         from ragas.llms import LangchainLLMWrapper
         from ragas.embeddings import LangchainEmbeddingsWrapper

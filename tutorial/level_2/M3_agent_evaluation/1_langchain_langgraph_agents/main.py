@@ -1,16 +1,16 @@
 """L2-M3.1 -- Evaluating Langchain and Langgraph Agents
 
 Builds an AgentEvalAdapter (BYOF) that evaluates AI agents on task completion,
-tool accuracy, and step efficiency. Compares Langchain ReAct and Langgraph agents
-side-by-side -- inspired by SWE-Bench's task-based evaluation approach.
+tool accuracy, and step efficiency. Compares Langchain v1.0+ create_agent and
+Langgraph create_react_agent side-by-side -- inspired by SWE-Bench's
+task-based evaluation approach.
 """
 
 import time
 from typing import Any, Callable
 
-from langchain.agents import AgentExecutor, create_react_agent
-from langchain_core.prompts import PromptTemplate
-from langchain_core.tools import tool as langchain_tool
+from langchain.agents import create_agent
+from langchain.tools import tool as langchain_tool
 from langchain_openai import ChatOpenAI
 from langgraph.prebuilt import create_react_agent as create_langgraph_agent
 
@@ -68,26 +68,26 @@ EVAL_TASKS = [
     {"input": "What is the largest ocean?", "expected_tool": "search", "expected_contains": "Pacific"},
 ]
 
-REACT_PROMPT = PromptTemplate.from_template(
-    "Answer using tools.\n\n{tools}\n\nFormat:\nQuestion: the question\n"
-    "Thought: reasoning\nAction: one of [{tool_names}]\nAction Input: input\n"
-    "Observation: result\n(repeat as needed)\nThought: I know the answer\n"
-    "Final Answer: the answer\n\nQuestion: {input}\nThought:{agent_scratchpad}")
-
 
 def run_langchain(task_input: str, llm: ChatOpenAI) -> dict[str, Any]:
-    """Run a task with a Langchain ReAct agent."""
-    agent = create_react_agent(llm, TOOLS, REACT_PROMPT)
-    executor = AgentExecutor(agent=agent, tools=TOOLS, verbose=False,
-                             max_iterations=5, handle_parsing_errors=True)
-    result = executor.invoke({"input": task_input})
-    tools_called = [step[0].tool for step in result.get("intermediate_steps", [])]
-    return {"output": result.get("output", ""), "tools_called": tools_called,
+    """Run a task with a Langchain v1.0+ create_agent."""
+    agent = create_agent(
+        llm, TOOLS,
+        system_prompt="You are a helpful assistant. Use the provided tools to answer questions.",
+    )
+    result = agent.invoke({"messages": [("human", task_input)]})
+    tools_called, output = [], ""
+    for msg in result.get("messages", []):
+        if hasattr(msg, "tool_calls") and msg.tool_calls:
+            tools_called.extend(tc["name"] for tc in msg.tool_calls)
+        if hasattr(msg, "content") and not hasattr(msg, "tool_call_id"):
+            output = str(msg.content)
+    return {"output": output, "tools_called": tools_called,
             "steps": max(len(tools_called), 1)}
 
 
 def run_langgraph(task_input: str, llm: ChatOpenAI) -> dict[str, Any]:
-    """Run a task with a Langgraph react agent."""
+    """Run a task with a Langgraph create_react_agent."""
     agent = create_langgraph_agent(llm, TOOLS)
     result = agent.invoke({"messages": [("human", task_input)]})
     tools_called, output = [], ""
@@ -203,7 +203,7 @@ def main() -> None:
         for r in results.results:
             print(f"  {r.metric_name:<24} {r.metric_value:.2f}")
 
-    print_header("Comparison: Langchain ReAct vs Langgraph")
+    print_header("Comparison: Langchain create_agent vs Langgraph create_react_agent")
     print(f"  {'Framework':<14} {'Completion':>11} {'Tool Acc':>9}"
           f" {'Avg Steps':>10} {'Overall':>8}")
     print(f"  {'-' * 54}")

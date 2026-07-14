@@ -8,7 +8,6 @@ dependencies = [
     "swebench>=4.0",
     "datasets>=3.0",
     "claude-agent-sdk>=0.1",
-    "langchain>=0.3",
+    "langchain>=1.0",
     "langchain-openai>=0.3",
-    "langgraph>=0.3",
 ]

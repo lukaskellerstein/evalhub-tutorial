@@ -32,13 +32,13 @@ We define a task suite with expected outcomes (similar to SWE-Bench, where each 
 
 The `AgentEvalAdapter` extends `FrameworkAdapter` -- the same BYOF pattern from L1-M4.1 -- so these agent evaluations integrate with EvalHub collections, quality gates, and CI/CD pipelines.
 
-### Langchain vs Langgraph
+### Langchain create_agent vs Langgraph create_react_agent
 
-Both frameworks build on the same LLM and tools, but differ in execution model:
-- **Langchain ReAct**: text-based reasoning loop using the ReAct prompt format (`Thought -> Action -> Observation`)
-- **Langgraph**: graph-based agent using native tool calling, with state managed as a message graph
+Both frameworks build on the same LLM and tools, but differ in API level and configuration:
+- **Langchain `create_agent`** (v1.0+): higher-level API with built-in middleware support, system prompts, and structured output
+- **Langgraph `create_react_agent`**: lower-level graph-based agent with direct control over state and message flow
 
-Running both against the same evaluation suite reveals how framework choice affects agent behavior.
+Both use native tool calling under the hood. Running both against the same evaluation suite reveals how API-level differences affect agent behavior.
 
 ## Step-by-Step
 
@@ -148,7 +148,7 @@ Evaluating Langgraph agent
   Overall score: 0.82
 
 ============================================================
-Comparison: Langchain ReAct vs Langgraph
+Comparison: Langchain create_agent vs Langgraph create_react_agent
 ============================================================
   Framework       Completion  Tool Acc  Avg Steps  Overall
   ------------------------------------------------------
@@ -156,7 +156,7 @@ Comparison: Langchain ReAct vs Langgraph
   langgraph             100%     100%       1.0     0.82
 ```
 
-Note: Actual scores will vary depending on model behavior. The Langgraph agent tends to score higher on tool accuracy because it uses native tool calling rather than text-parsed ReAct format.
+Note: Actual scores will vary depending on model behavior.
 
 ## Key Takeaways
 
