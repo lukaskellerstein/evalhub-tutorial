@@ -1,7 +1,7 @@
 name: "ci-evaluation"
 model:
-  url: "${MODEL_URL}"
-  name: "${MODEL_NAME}"
+  url: "http://localhost:1234/v1"
+  name: "gemma-4-e4b"
 benchmarks:
   - id: mmlu
     provider_id: lm_evaluation_harness

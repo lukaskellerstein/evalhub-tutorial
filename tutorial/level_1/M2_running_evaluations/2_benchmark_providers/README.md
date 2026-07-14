@@ -11,7 +11,7 @@ EvalHub does not run evaluations itself -- it delegates to specialized **benchma
 
 - Completed: L1-M2.1 (Your First Evaluation)
 - EvalHub server running (see `infra/README.md`)
-- A model endpoint accessible at `http://localhost:8000/v1`
+- LMStudio running with Gemma 4 E4B loaded (`lms server start && lms load google/gemma-4-e4b`)
 
 ## Concepts
 
@@ -95,7 +95,7 @@ The script submits four evaluation jobs -- one per provider -- all targeting the
 ```python
 request = JobSubmissionRequest(
     name="provider-test-lm_evaluation_harness",
-    model=ModelConfig(url="http://localhost:8000/v1", name="my-model"),
+    model=ModelConfig(url="http://localhost:1234/v1", name="gemma-4-e4b"),
     benchmarks=[
         BenchmarkConfig(id="mmlu", provider_id="lm_evaluation_harness",
                         parameters={"num_fewshot": 5}),

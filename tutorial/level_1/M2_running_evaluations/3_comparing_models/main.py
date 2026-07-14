@@ -22,9 +22,11 @@ from evalhub.models.api import (
 EVALHUB_URL = "http://localhost:8080"
 
 # Two model configurations to compare: (name, url, label)
+# In LMStudio, load one model at a time via `lms load` / `lms unload`.
+# Both evaluations use the same LMStudio endpoint but with different models loaded.
 MODELS = [
-    ("base-model", "http://localhost:8000/v1", "Base Model (FP16)"),
-    ("finetuned-model", "http://localhost:8001/v1", "Fine-tuned Model (FP16)"),
+    ("gemma-4-e4b", "http://localhost:1234/v1", "Gemma 4 E4B"),
+    ("gemma-4-e4b-ft", "http://localhost:1234/v1", "Gemma 4 E4B Fine-tuned"),
 ]
 
 # Benchmarks to run against both models

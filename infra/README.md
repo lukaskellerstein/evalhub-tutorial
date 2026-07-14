@@ -5,10 +5,11 @@
 - **Docker** and **Docker Compose** installed
 - **Python 3.10+**
 - **uv** package manager ([install guide](https://docs.astral.sh/uv/getting-started/installation/))
+- **LMStudio** installed ([download](https://lmstudio.ai/))
 
 ## Quick Start
 
-### 1. Start the Services
+### 1. Start the EvalHub Services
 
 ```bash
 cd infra
@@ -22,7 +23,30 @@ This starts:
 | EvalHub Server | http://localhost:8080 | Evaluation API server |
 | MLflow | http://localhost:5000 | Experiment tracking UI |
 
-### 2. Verify the Setup
+### 2. Start LMStudio with Gemma4-E4B
+
+Start LMStudio in headless mode and load the model:
+
+```bash
+lms server start
+lms load google/gemma-4-e4b
+```
+
+Verify the model is serving:
+
+```bash
+curl http://localhost:1234/v1/models
+```
+
+You should see `gemma-4-e4b` in the response. LMStudio provides an OpenAI-compatible API at `http://localhost:1234/v1`.
+
+| Service | URL | Purpose |
+|---------|-----|---------|
+| LMStudio | http://localhost:1234/v1 | OpenAI-compatible model endpoint |
+
+> **Tip:** To run LMStudio fully headless (no GUI), see the [headless mode docs](https://lmstudio.ai/docs/developer/core/headless). For CLI reference, see the [LMS CLI docs](https://lmstudio.ai/docs/cli).
+
+### 3. Verify the Setup
 
 ```bash
 uv sync
@@ -39,10 +63,10 @@ Checking EvalHub server...
   Status: ok
   EvalHub server is healthy at http://localhost:8080
 Checking benchmark providers...
-  - lm_evaluation_harness: LM Evaluation Harness (167 benchmarks)
-  - garak: Garak (12 benchmarks)
-  - guidellm: GuideLLM (3 benchmarks)
-  - lighteval: LightEval (45 benchmarks)
+  - lm_evaluation_harness: LM Evaluation Harness (180 benchmarks)
+  - garak: Garak (7 benchmarks)
+  - guidellm: GuideLLM (7 benchmarks)
+  - lighteval: LightEval (25 benchmarks)
 Checking MLflow at http://localhost:5000...
   MLflow is healthy
 
@@ -51,7 +75,7 @@ All checks passed! Infrastructure is ready.
 ============================================================
 ```
 
-### 3. Configure the CLI
+### 4. Configure the CLI
 
 ```bash
 pip install eval-hub-sdk
@@ -59,10 +83,22 @@ evalhub config set server http://localhost:8080
 evalhub health
 ```
 
+## Service Summary
+
+| Service | URL | Purpose |
+|---------|-----|---------|
+| EvalHub Server | http://localhost:8080 | Evaluation API server |
+| MLflow | http://localhost:5000 | Experiment tracking UI |
+| LMStudio | http://localhost:1234/v1 | Model endpoint (Gemma4-E4B) |
+
 ## Stopping the Services
 
 ```bash
+# Stop EvalHub + MLflow
 docker compose down
+
+# Stop LMStudio
+lms server stop
 ```
 
 To also remove stored data:
@@ -83,3 +119,9 @@ docker compose down -v
 
 **MLflow not accessible:**
 - Check logs: `docker compose logs mlflow`
+
+**LMStudio not responding:**
+- Check LMStudio is running: `lms status`
+- Check port availability: `lsof -i :1234`
+- Verify a model is loaded: `lms ls --loaded`
+- Reload the model: `lms load google/gemma-4-e4b`

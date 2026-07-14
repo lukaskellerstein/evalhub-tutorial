@@ -1,0 +1,8 @@
+[project]
+name = "evalhub-tutorial-L2-M4-scaling-audit-trail"
+version = "0.1.0"
+description = "Scaling and Audit Trail"
+requires-python = ">=3.10"
+dependencies = [
+    "eval-hub-sdk>=0.1",
+]

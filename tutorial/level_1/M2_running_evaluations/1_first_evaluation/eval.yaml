@@ -1,7 +1,7 @@
 name: "first-evaluation"
 model:
-  url: "http://localhost:8000/v1"
-  name: "my-model"
+  url: "http://localhost:1234/v1"
+  name: "gemma-4-e4b"
 benchmarks:
   - id: mmlu
     provider_id: lm_evaluation_harness

@@ -17,8 +17,8 @@ from evalhub.models.api import (
 )
 
 EVALHUB_URL = "http://localhost:8080"
-MODEL_URL = "http://localhost:8000/v1"
-MODEL_NAME = "my-model"
+MODEL_URL = "http://localhost:1234/v1"
+MODEL_NAME = "gemma-4-e4b"
 
 
 def _bench(bid: str, prov: str, w: float, metric: str, thresh: float, **kw) -> dict:

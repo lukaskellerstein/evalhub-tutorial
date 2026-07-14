@@ -11,6 +11,7 @@ Quality gates are automated pass/fail decisions that determine whether a model i
 
 - Completed: L1-M3.1 (Creating Collections)
 - EvalHub server running (see `infra/README.md`)
+- LMStudio running with Gemma 4 E4B loaded (`lms server start && lms load google/gemma-4-e4b`)
 
 ## Concepts
 
@@ -104,7 +105,7 @@ We submit an evaluation using the standard collection, wait for completion, then
 ```python
 job = client.jobs.submit(JobSubmissionRequest(
     name="quality-gate-standard",
-    model=ModelConfig(url=MODEL_URL, name=MODEL_NAME),
+    model=ModelConfig(url="http://localhost:1234/v1", name="gemma-4-e4b"),
     collection=CollectionRef(id=standard_collection.resource.id),
 ))
 completed = client.jobs.wait_for_completion(job.id, timeout=600)

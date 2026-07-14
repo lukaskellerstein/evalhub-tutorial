@@ -15,8 +15,8 @@ from evalhub.models.api import (
 )
 
 EVALHUB_URL = "http://localhost:8080"
-MODEL_URL = "http://localhost:8000/v1"
-MODEL_NAME = "my-model"
+MODEL_URL = "http://localhost:1234/v1"
+MODEL_NAME = "gemma-4-e4b"
 
 # One representative benchmark per provider: (provider_id, benchmark_id, description, params)
 PROVIDER_BENCHMARKS = [

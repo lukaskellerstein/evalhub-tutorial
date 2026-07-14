@@ -11,6 +11,7 @@ Evaluation collections are named, versioned specifications that bundle multiple 
 
 - Completed: L1-M2.3 (Comparing Models)
 - EvalHub server running (see `infra/README.md`)
+- LMStudio running with Gemma 4 E4B loaded (`lms server start && lms load google/gemma-4-e4b`)
 - Python 3.10+ and `uv` installed
 
 ## Concepts
@@ -164,7 +165,7 @@ from evalhub.models.api import JobSubmissionRequest, ModelConfig, CollectionRef
 
 request = JobSubmissionRequest(
     name="production-readiness-check",
-    model=ModelConfig(url="http://localhost:8000/v1", name="my-model"),
+    model=ModelConfig(url="http://localhost:1234/v1", name="gemma-4-e4b"),
     collection=CollectionRef(id=collection_id),
 )
 
@@ -191,8 +192,8 @@ evalhub collections describe production-readiness
 # Run a collection against a model
 evalhub collections run \
     --name "Production Readiness" \
-    --model-url http://localhost:8000/v1 \
-    --model-name my-model
+    --model-url http://localhost:1234/v1 \
+    --model-name gemma-4-e4b
 ```
 
 The `collection.yaml` file included in this lesson directory matches the production readiness collection created by the Python code.
@@ -290,7 +291,7 @@ Step 6: Running collection against model
 ============================================================
   Job ID:        job-x9y0z1w2
   Job state:     pending
-  Model:         my-model @ http://localhost:8000/v1
+  Model:         gemma-4-e4b @ http://localhost:1234/v1
   Collection ID: coll-a1b2c3d4
 
   Waiting for job completion ...

@@ -11,6 +11,7 @@ EvalHub's built-in providers cover broad evaluation needs, but many teams need d
 
 - Completed: L1-M3.2 (Quality Gates)
 - EvalHub server running (see `infra/README.md`)
+- LMStudio running with Gemma 4 E4B loaded (`lms server start && lms load google/gemma-4-e4b`)
 - Familiarity with Python abstract base classes
 
 ## Concepts
@@ -125,7 +126,7 @@ Step 2: Preparing test inputs
   Job ID:       local-test-001
   Provider:     domain_accuracy
   Benchmark:    domain_qa
-  Model:        test-model
+  Model:        gemma-4-e4b
   Q&A pairs:    8
 
 ============================================================
@@ -141,7 +142,7 @@ Step 3: Running the adapter locally
 ============================================================
 Step 4: Evaluation results
 ============================================================
-  Model:             test-model
+  Model:             gemma-4-e4b
   Benchmark:         domain_qa
   Examples evaluated: 8
   Duration:          1.52s

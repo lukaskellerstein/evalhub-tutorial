@@ -4,14 +4,9 @@ globs: ["tutorial/**"]
 
 # Tutorial Structure Rules
 
-## Two-Level Architecture
+## Source of Truth
 
-The tutorial is organized in two progressive levels:
-
-- **`tutorial/level_1/`** — Essentials: understand EvalHub, run evaluations, create collections, build custom providers via BYOF (~6-7 hours)
-- **`tutorial/level_2/`** — Practitioner: Evaluation-Driven Development, CI/CD integration, Kueue scaling, production workflows (~5-6 hours)
-
-Always consult `syllabus.md` for the full module/lesson breakdown.
+The tutorial structure (levels, modules, lessons) is defined in `syllabus.md`. Always read it before creating or modifying lessons. Do not hardcode the directory tree in this file or any other rules file.
 
 ## Lesson Directory Convention
 
@@ -25,40 +20,6 @@ Every lesson lives in `tutorial/<level>/<module>/<lesson>/` and contains exactly
 Some lessons may also include:
 - **`eval.yaml`** — EvalHub evaluation configuration
 - **`collection.yaml`** — evaluation collection definition
-
-## Directory Structure
-
-```
-syllabus.md                                   # Master syllabus — source of truth
-infra/                                        # Local setup
-  docker-compose.yaml                         #   EvalHub server + MLflow
-  verify.py                                   #   Verification script
-  pyproject.toml                              #   uv project
-  README.md                                   #   Setup guide
-tutorial/
-  level_1/                                    # Level 1: Essentials
-    M1_fundamentals/
-      1_what_is_evalhub/
-      2_installing_setup/
-    M2_running_evaluations/
-      1_first_evaluation/
-      2_benchmark_providers/
-      3_comparing_models/
-    M3_evaluation_collections/
-      1_creating_collections/
-      2_quality_gates/
-    M4_byof/
-      1_custom_benchmark_providers/
-  level_2/                                    # Level 2: Practitioner
-    M1_evaluation_driven_development/
-      1_edd_workflow/
-      2_cicd_integration/
-    M2_scaling_production/
-      1_kueue_integration/
-      2_protected_model_servers/
-      3_immutability_audit_trail/
-      4_agent_rag_evaluation/
-```
 
 ## pyproject.toml Template
 

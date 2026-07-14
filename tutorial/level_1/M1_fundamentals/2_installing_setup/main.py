@@ -1,14 +1,18 @@
 """L1-M1.2 — Installing and Setting Up EvalHub.
 
 Verifies the SDK installation, connects to the EvalHub server,
-explores providers and benchmarks, and prints CLI reference commands.
+checks LMStudio model availability, explores providers and benchmarks,
+and prints CLI reference commands.
 """
 import importlib.metadata
+import urllib.request
+import json
 
 from evalhub import SyncEvalHubClient
 
 
 EVALHUB_URL = "http://localhost:8080"
+LMSTUDIO_URL = "http://localhost:1234/v1"
 
 
 def print_header(title: str) -> None:
@@ -127,6 +131,34 @@ def demonstrate_provider_detail(client: SyncEvalHubClient) -> None:
             print(f"    - {bm.id}: metrics=[{metrics}]")
 
 
+def check_lmstudio(url: str) -> None:
+    """Check that LMStudio is running and a model is loaded."""
+    print_header("Step 2b: Check LMStudio Model Server")
+    print(f"  LMStudio URL: {url}")
+
+    try:
+        req = urllib.request.Request(f"{url}/models")
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            data = json.loads(resp.read().decode())
+            models = data.get("data", [])
+            if models:
+                print(f"  Status:      Connected")
+                print(f"  Models loaded: {len(models)}")
+                for m in models:
+                    model_id = m.get("id", "unknown")
+                    print(f"    - {model_id}")
+            else:
+                print("  WARNING: LMStudio is running but no models are loaded.")
+                print("  Load a model with: lms load google/gemma-4-e4b")
+    except Exception as e:
+        print(f"  WARNING: Could not connect to LMStudio at {url}")
+        print(f"  Detail: {e}")
+        print()
+        print("  Make sure LMStudio is running in headless mode:")
+        print("    lms server start")
+        print("    lms load google/gemma-4-e4b")
+
+
 def print_cli_reference() -> None:
     """Print CLI commands for reference."""
     print_header("Step 6: CLI Quick Reference")
@@ -184,6 +216,9 @@ def main() -> None:
         print("\n  Make sure the EvalHub server is running:")
         print("    cd infra && docker compose up -d")
         print("\n  Continuing with non-server steps...\n")
+
+    # Step 2b: Check LMStudio
+    check_lmstudio(LMSTUDIO_URL)
 
     # Steps 6-7: Reference info (no server needed)
     print_cli_reference()

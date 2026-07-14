@@ -13,6 +13,7 @@ This lesson walks you through installing the EvalHub SDK, configuring the CLI, a
 - Python 3.10+ installed
 - `uv` package manager installed ([install guide](https://docs.astral.sh/uv/getting-started/installation/))
 - Docker and Docker Compose installed (for local EvalHub server)
+- LMStudio installed ([download](https://lmstudio.ai/))
 
 ## Concepts
 
@@ -90,6 +91,34 @@ cd infra
 uv sync
 uv run python verify.py
 ```
+
+### Step 1b: Set Up LMStudio with Gemma 4 E4B
+
+This tutorial uses [LMStudio](https://lmstudio.ai/) as the local model server. LMStudio provides an OpenAI-compatible API at `http://localhost:1234/v1`, which EvalHub connects to for running evaluations.
+
+Start LMStudio in headless (server) mode and load the Gemma 4 E4B model:
+
+```bash
+# Start the LMStudio server
+lms server start
+
+# Load the Gemma 4 E4B model
+lms load google/gemma-4-e4b
+```
+
+Verify the model is available:
+
+```bash
+curl http://localhost:1234/v1/models
+```
+
+You should see a JSON response listing the loaded model. The lesson script also checks LMStudio connectivity automatically.
+
+| Service | URL |
+|---------|-----|
+| EvalHub Server | http://localhost:8080 |
+| MLflow | http://localhost:5000 |
+| LMStudio (model server) | http://localhost:1234/v1 |
 
 ### Step 2: Verify SDK Installation
 
@@ -219,6 +248,14 @@ Step 5: Get Provider Details
     ...
 
 ============================================================
+Step 2b: Check LMStudio Model Server
+============================================================
+  LMStudio URL: http://localhost:1234/v1
+  Status:      Connected
+  Models loaded: 1
+    - gemma-4-e4b
+
+============================================================
 Step 6: CLI Quick Reference
 ============================================================
   evalhub config set server http://localhost:8080
@@ -247,6 +284,7 @@ Setup Complete
 - The EvalHub SDK (`eval-hub-sdk`) is a Python package that provides both sync and async clients.
 - The `evalhub` CLI mirrors the SDK for interactive use and scripting.
 - For local development, Docker Compose runs EvalHub Server (port 8080) and MLflow (port 5000).
+- LMStudio provides a local model server at `http://localhost:1234/v1` with an OpenAI-compatible API. Start it with `lms server start` and load a model with `lms load google/gemma-4-e4b`.
 - The `client.health()` call is the quickest way to verify your connection.
 - `client.providers.list()` and `client.benchmarks.list()` let you discover what evaluations are available.
 - Production deployments use PostgreSQL, Kueue for GPU scheduling, and OCI registries for immutable artifacts.

@@ -1,74 +1,10 @@
-# EvalHub Patterns and APIs
+---
+globs: ["tutorial/**"]
+---
 
-## Core Concepts by Level
+# EvalHub API Patterns and Code Templates
 
-### Level 1 — Essentials
-
-#### Fundamentals (L1-M1)
-- EvalHub = framework-agnostic evaluation orchestration layer for AI
-- EvalHub is NOT: a benchmark leaderboard, not a replacement for lm-eval or RAGAS
-- Architecture components:
-  - **EvalHub Server** (Go): API, scheduling, result aggregation
-  - **EvalHub SDK** (Python): client library (`eval-hub-sdk`, import as `evalhub`)
-  - **CLI**: `evalhub` command-line tool
-  - **Benchmark Providers**: pluggable frameworks that do the actual evaluation
-  - **MLflow**: experiment tracking and result storage
-  - **Kueue**: GPU-aware job scheduling
-  - **OCI Storage**: immutable artifact trail
-- Two-layer Kubernetes control plane:
-  - Layer 1: EvalHub manages evaluation lifecycle (create, schedule, track)
-  - Layer 2: Kubernetes manages pod execution (scheduling, resources, cleanup)
-- Built-in providers: `lm_evaluation_harness`, `garak`, `guidellm`, `lighteval`
-- Contrib adapters: `ragas`, `mteb`, `ibm-clear`
-- Deployment: component of TrustyAI stack on OpenShift AI (`trustyai.managementState: Managed`)
-- MCP Server mode: expose EvalHub as an MCP tool provider
-  - Agents can trigger evaluations, check results, and manage collections via MCP
-  - Enables AI-driven evaluation workflows (agent decides when to evaluate)
-- REST API endpoints: `/api/v1/evaluations`, `/api/v1/benchmarks`, `/api/v1/collections`
-- Server configuration: SQLite (dev) vs PostgreSQL (production), MLflow connection, Prometheus metrics endpoint
-
-#### Running Evaluations (L1-M2)
-- **Benchmark**: a specific test (e.g., MMLU, HumanEval)
-- **Provider**: the framework that runs the benchmark (e.g., lm-evaluation-harness)
-- **Evaluation Run / Job**: a single execution of benchmarks against a model
-- **Result**: scores, metrics, artifacts from a run
-- Model connection modes: no auth, ServiceAccount token, API key via K8s Secret
-- Results viewable via SDK, CLI, or MLflow UI
-
-#### Evaluation Collections (L1-M3)
-- A **collection** = named, versioned evaluation specification:
-  - Which benchmarks to run (benchmark ID + provider)
-  - Weights for aggregate scoring
-  - Pass/fail thresholds (per-benchmark and collection-level)
-- Quality gates: automated pass/fail decisions based on collection results
-- Gate results: pass, fail, warning
-
-#### BYOF — Bring Your Own Framework (L1-M4)
-- Extend EvalHub with custom evaluation frameworks
-- Implement `FrameworkAdapter` abstract base class
-- One abstract method: `run_benchmark_job(config: JobSpec, callbacks: JobCallbacks) -> JobResults`
-- Register custom providers with EvalHub server
-
-### Level 2 — Practitioner
-
-#### Evaluation-Driven Development (L2-M1)
-- EDD cycle: define collections → make changes → run evaluation → check pass/fail → iterate or ship
-- CI/CD integration: `evalhub eval run --config eval.yaml` in pipelines
-- Trigger patterns: every PR, nightly, pre-deployment gate
-
-#### Scaling and Production (L2-M2)
-- Kueue integration for GPU scheduling and fair sharing
-- Connecting to protected model servers (Authorino, API keys)
-- OCI artifacts for immutable audit trail
-- Prometheus metrics: evaluation run counts, durations, pass rates
-- Grafana dashboards for evaluation trends
-- Agent and RAG evaluation:
-  - RAGAS as a contrib adapter for RAG pipeline evaluation
-  - Key RAGAS metrics: context relevance, faithfulness, answer correctness, context recall/precision, answer relevance
-  - RAGAS evaluation datasets: question + context + answer + ground truth
-  - Custom BYOF provider for agent task completion and tool calling accuracy
-  - EvalHub MCP server integration: agents triggering their own evaluations
-  - Combined model + RAG + agent evaluation collections
+Use these patterns when writing lesson code. Always verify API signatures against the SDK source before using them — these are templates, not guarantees.
 
 ## SDK Client Pattern
 
@@ -88,7 +24,7 @@ with SyncEvalHubClient(base_url="http://localhost:8080") as client:
 
     job = client.jobs.submit(JobSubmissionRequest(
         name="my-eval-run",
-        model=ModelConfig(url="http://model-endpoint:8000/v1", name="my-model"),
+        model=ModelConfig(url="http://localhost:1234/v1", name="gemma-4-e4b"),
         benchmarks=[
             BenchmarkConfig(id="mmlu", provider_id="lm_evaluation_harness"),
             BenchmarkConfig(id="hellaswag", provider_id="lm_evaluation_harness"),
@@ -126,8 +62,8 @@ evalhub providers describe lm_evaluation_harness
 # Run evaluation (inline)
 evalhub eval run \
   --name "my-eval" \
-  --model-url http://model-endpoint:8000/v1 \
-  --model-name my-model \
+  --model-url http://localhost:1234/v1 \
+  --model-name gemma-4-e4b \
   --provider lm_evaluation_harness \
   -b mmlu -b hellaswag
 
@@ -144,7 +80,7 @@ evalhub eval cancel JOB_ID
 evalhub collections list
 evalhub collections describe my-collection
 evalhub collections create --file collection.yaml
-evalhub collections run --name my-collection --model-url http://model:8000/v1
+evalhub collections run --name my-collection --model-url http://localhost:1234/v1
 ```
 
 ## Evaluation Config YAML Pattern
@@ -153,8 +89,8 @@ evalhub collections run --name my-collection --model-url http://model:8000/v1
 # eval.yaml — passed to `evalhub eval run --config eval.yaml`
 name: "model-quality-check"
 model:
-  url: "http://model-endpoint:8000/v1"
-  name: "my-model"
+  url: "http://localhost:1234/v1"
+  name: "gemma-4-e4b"
 benchmarks:
   - id: mmlu
     provider_id: lm_evaluation_harness
@@ -231,11 +167,10 @@ class MyDomainEval(FrameworkAdapter):
         )
 ```
 
-## Always Check the EvalHub Source Code
+## API Verification Rule
 
-When implementing EvalHub features, verify the API exists and its signature by consulting:
-- **EvalHub Server**: /Users/lkellers/Projects/github/eval-hub/eval-hub
-- **EvalHub SDK**: /Users/lkellers/Projects/github/eval-hub/eval-hub-sdk
-- **SDK source**: `eval-hub-sdk/src/evalhub/`
-
-Do NOT guess at API names or parameters. Read the source code if unsure.
+Before using any EvalHub API in lesson code:
+1. Read the SDK source at `/Users/lkellers/Projects/github/eval-hub/eval-hub-sdk/src/evalhub/`
+2. Check the server source at `/Users/lkellers/Projects/github/eval-hub/eval-hub` for server-side behavior
+3. Verify CLI commands at `eval-hub-sdk/src/evalhub/cli/`
+4. EvalHub is actively developed — always check for renamed or deprecated APIs

@@ -11,7 +11,7 @@ Evaluation-Driven Development (EDD) is TDD for AI: you define what "good" means 
 
 - Completed: L1-M3.1 (Creating Collections), L1-M3.2 (Quality Gates)
 - EvalHub server running (see `infra/README.md`)
-- Model endpoint available
+- LMStudio running locally with Gemma4-E4B model loaded (serving at `http://localhost:1234/v1`)
 
 ## Concepts
 

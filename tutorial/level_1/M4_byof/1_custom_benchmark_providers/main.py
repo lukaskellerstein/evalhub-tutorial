@@ -144,7 +144,7 @@ def main() -> None:
         provider_id="domain_accuracy",
         benchmark_id="domain_qa",
         benchmark_index=0,
-        model=ModelConfig(url="http://localhost:8000/v1", name="test-model"),
+        model=ModelConfig(url="http://localhost:1234/v1", name="gemma-4-e4b"),
         parameters={"domain": "general-knowledge"},
         callback_url="http://localhost:8080/api/v1/callbacks",
     )

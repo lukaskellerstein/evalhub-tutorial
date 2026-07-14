@@ -13,6 +13,23 @@ Always consult these sources when building lessons. Do NOT guess at APIs — rea
 - **SDK source path**: `eval-hub-sdk/src/evalhub/`
 - Check for the latest API signatures before writing code
 
+## Model Server
+- **LMStudio CLI**: https://lmstudio.ai/docs/cli
+- **LMStudio Headless**: https://lmstudio.ai/docs/developer/core/headless
+- **Gemma4-E4B**: https://lmstudio.ai/models/google/gemma-4-e4b
+
+## AI Agent Frameworks (source code and examples)
+- **Langchain** — source: /Users/lkellers/Projects/github/langchain-ai/langchain, examples: /Users/lkellers/Projects/github/lukaskellerstein/ai-agents-course/Version_2/6_langchain-ai/1_langchain
+- **Langgraph** — source: /Users/lkellers/Projects/github/langchain-ai/langgraph, examples: /Users/lkellers/Projects/github/lukaskellerstein/ai-agents-course/Version_2/6_langchain-ai/2_langgraph
+- **Deepagents** — source: /Users/lkellers/Projects/github/langchain-ai/deepagents, examples: /Users/lkellers/Projects/github/lukaskellerstein/ai-agents-course/Version_2/6_langchain-ai/3_deepagents
+- **Claude Agents SDK** — source: /Users/lkellers/Projects/github/anthropics/claude-agent-sdk-python, examples: /Users/lkellers/Projects/github/lukaskellerstein/vibe-coding-course/5_Claude_Agent_SDK/python
+
+## RAG
+- **Qdrant** (vector database): https://qdrant.tech/documentation/
+
+## Evaluation References
+- **SWE-Bench**: https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified
+
 ## Red Hat Developer Articles (9-part series, May-June 2026)
 - [EvalHub Introduction](https://developers.redhat.com/articles/2026/05/19/evalhub-because-looks-good-me-isnt-benchmark)
 - [Two-Layer Kubernetes Control Planes](https://developers.redhat.com/articles/2026/05/12/how-evalhub-manages-two-layer-kubernetes-control-planes)
@@ -46,3 +63,4 @@ Always consult these sources when building lessons. Do NOT guess at APIs — rea
 3. **Check the server source**: browse `/Users/lkellers/Projects/github/eval-hub/eval-hub` for server-side behavior (Go)
 4. **Check for deprecations**: EvalHub is actively developed — verify APIs against the latest source
 5. **CLI commands**: check `eval-hub-sdk/src/evalhub/cli/` for available commands and flags
+6. **Agent frameworks**: consult the local source code and examples listed above for working patterns before writing agent-related lessons

@@ -11,7 +11,7 @@ In this lesson you will submit your first evaluation job to EvalHub. You will ru
 
 - Completed: L1-M1.1 (What is EvalHub?) and L1-M1.2 (Installing and Setup)
 - EvalHub server running (see `infra/README.md`)
-- A model endpoint accessible at `http://localhost:8000/v1` (or adjust `MODEL_URL` in `main.py`)
+- LMStudio running with Gemma 4 E4B loaded (`lms server start && lms load google/gemma-4-e4b`)
 
 ## Concepts
 
@@ -77,7 +77,7 @@ A `JobSubmissionRequest` bundles the model endpoint, the benchmarks to run, and 
 ```python
 request = JobSubmissionRequest(
     name="first-evaluation",
-    model=ModelConfig(url="http://localhost:8000/v1", name="my-model"),
+    model=ModelConfig(url="http://localhost:1234/v1", name="gemma-4-e4b"),
     benchmarks=[
         BenchmarkConfig(id="mmlu", provider_id="lm_evaluation_harness",
                         parameters={"num_fewshot": 5}),
@@ -139,7 +139,7 @@ Step 3: Submitting evaluation job
 ============================================================
   Job ID:      abc123-...
   Job state:   PENDING
-  Model:       my-model @ http://localhost:8000/v1
+  Model:       gemma-4-e4b @ http://localhost:1234/v1
   Benchmarks:  mmlu, hellaswag
 
 ============================================================

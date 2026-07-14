@@ -2,95 +2,55 @@
 
 ## Purpose
 
-This is a two-level tutorial for EvalHub — the open-source, framework-agnostic evaluation control plane for AI models, RAG pipelines, and agentic workflows. EvalHub orchestrates evaluation frameworks (lm-evaluation-harness, RAGAS, Garak, GuideLLM, LightEval), tracks results via MLflow, and runs natively on Kubernetes/OpenShift.
+This is a tutorial for EvalHub — the open-source, framework-agnostic evaluation control plane for AI models, RAG pipelines, and agentic workflows. The full syllabus, module structure, lesson topics, deliverables, and time estimates live in `syllabus.md` — always consult it before creating or modifying any lesson.
 
-The tutorial is structured in two progressive levels:
-- **Level 1 — Essentials**: Understand EvalHub, run evaluations, create collections, build a custom provider via BYOF (~6-8 hours).
-- **Level 2 — Practitioner**: Evaluation-Driven Development, CI/CD integration, Kueue scaling, production workflows (~5-6 hours).
+## Source of Truth
 
-The full syllabus lives in `syllabus.md` — always consult it for module structure, lesson topics, deliverables, and time estimates before creating or modifying any lesson.
+- **Syllabus**: `syllabus.md` defines all levels, modules, lessons, topics, and deliverables. Never hardcode the tutorial structure anywhere else — always read it from `syllabus.md`.
+- **Lesson code**: each lesson directory under `tutorial/` is the source of truth for that lesson's implementation.
 
-## Technical Stack
+## Technology Stack and Local Source Code
 
-- **EvalHub Server**: Go-based API server
-- **EvalHub SDK**: `eval-hub-sdk` Python package (import as `evalhub`)
-- **CLI**: `evalhub` command-line tool
-- **Python**: 3.10+
-- **Package manager**: `uv` (every lesson is a standalone `uv` project)
-- **Backend**: Kubernetes (OpenShift AI or standalone), Docker Compose (local dev)
-- **Evaluation Frameworks**:
-  - **lm-evaluation-harness**: 167+ benchmarks (MMLU, HellaSwag, ARC, GSM8K, HumanEval, etc.)
-  - **Garak**: adversarial probing and vulnerability scanning
-  - **GuideLLM**: inference performance benchmarking (latency, throughput)
-  - **LightEval**: lightweight evaluation framework
-  - **Contrib adapters**: RAGAS, MTEB, IBM CLEAR
-- **Tracking**: MLflow (experiment tracking, result storage)
-- **Storage**: SQLite (dev), PostgreSQL (production)
-- **Scheduling**: Kueue (GPU-aware workload management)
-- **Artifacts**: OCI images (immutable audit trail)
-- **MCP Server mode**: EvalHub exposed as an MCP tool provider for agent-driven evaluation workflows
-- **REST API**: `/api/v1/evaluations`, `/api/v1/benchmarks`, `/api/v1/collections`
-- **Metrics**: Prometheus metrics endpoint for evaluation run counts, durations, pass rates
+When implementing lessons, always verify APIs against source code. Do NOT guess at API names or parameters.
 
-## Project Layout
+### EvalHub
+- **GitHub**: https://github.com/eval-hub/eval-hub
+- **Server source (Go)**: /Users/lkellers/Projects/github/eval-hub/eval-hub
+- **SDK source (Python)**: /Users/lkellers/Projects/github/eval-hub/eval-hub-sdk
+- **SDK import path**: `eval-hub-sdk/src/evalhub/`
+- **CLI source**: `eval-hub-sdk/src/evalhub/cli/`
 
-```
-syllabus.md                                   # Master syllabus — the source of truth
-infra/                                        # Local setup: Docker Compose + verification
-  docker-compose.yaml                         #   EvalHub server + MLflow + deps
-  verify.py                                   #   Verification script
-  pyproject.toml                              #   uv project with eval-hub-sdk
-  README.md                                   #   Setup guide
-tutorial/
-  level_1/                                    # Level 1: Essentials
-    M1_fundamentals/
-      1_what_is_evalhub/
-      2_installing_setup/
-    M2_running_evaluations/
-      1_first_evaluation/
-      2_benchmark_providers/
-      3_comparing_models/
-    M3_evaluation_collections/
-      1_creating_collections/
-      2_quality_gates/
-    M4_byof/
-      1_custom_benchmark_providers/
-  level_2/                                    # Level 2: Practitioner
-    M1_evaluation_driven_development/
-      1_edd_workflow/
-      2_cicd_integration/
-    M2_scaling_production/
-      1_kueue_integration/
-      2_protected_model_servers/
-      3_immutability_audit_trail/
-      4_agent_rag_evaluation/
-```
+### Model Server
+- **LMStudio** in headless mode serving **Gemma4-E4B**
+- LMS CLI docs: https://lmstudio.ai/docs/cli
+- Headless mode: https://lmstudio.ai/docs/developer/core/headless
+- Model: https://lmstudio.ai/models/google/gemma-4-e4b
+- OpenAI-compatible endpoint: `http://localhost:1234/v1`
 
-Each lesson is a self-contained directory:
-```
-N_lesson_name/
-  pyproject.toml        # uv project — declares dependencies
-  main.py               # Working code (the lesson implementation)
-  README.md             # Lesson guide with explanation, steps, expected output
-  .gitignore            # Ignore .venv, __pycache__
-```
+### AI Agent Frameworks
+- **Langchain** — source: /Users/lkellers/Projects/github/langchain-ai/langchain, examples: /Users/lkellers/Projects/github/lukaskellerstein/ai-agents-course/Version_2/6_langchain-ai/1_langchain
+- **Langgraph** — source: /Users/lkellers/Projects/github/langchain-ai/langgraph, examples: /Users/lkellers/Projects/github/lukaskellerstein/ai-agents-course/Version_2/6_langchain-ai/2_langgraph
+- **Deepagents** — source: /Users/lkellers/Projects/github/langchain-ai/deepagents, examples: /Users/lkellers/Projects/github/lukaskellerstein/ai-agents-course/Version_2/6_langchain-ai/3_deepagents
+- **Claude Agents SDK** — source: /Users/lkellers/Projects/github/anthropics/claude-agent-sdk-python, examples: /Users/lkellers/Projects/github/lukaskellerstein/vibe-coding-course/5_Claude_Agent_SDK/python
+
+### RAG
+- **Qdrant** as the vector database
+
+### Evaluation References
+- **SWE-Bench**: https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified (reference for agent evaluation design)
 
 ## Starting Infrastructure
 
 ```bash
-# Start EvalHub locally via Docker Compose
-cd infra
-docker compose up -d
-
-# Verify setup
-uv sync
-uv run python verify.py
+cd infra && docker compose up -d   # EvalHub server + MLflow
+uv sync && uv run python verify.py # Verify setup
 ```
 
 | Service | URL |
 |---------|-----|
 | EvalHub Server | http://localhost:8080 |
 | MLflow | http://localhost:5000 |
+| LMStudio (model) | http://localhost:1234/v1 |
 
 ## Running a Lesson
 
@@ -100,36 +60,19 @@ uv sync
 uv run python main.py
 ```
 
-## Key Commands
-
-### SDK
-```python
-from evalhub import SyncEvalHubClient
-
-client = SyncEvalHubClient(base_url="http://localhost:8080")
-# client.providers.list()
-# client.benchmarks.list()
-# client.collections.list() / .create() / .run()
-# client.jobs.submit() / .get() / .cancel()
-```
-
-### CLI
-```bash
-evalhub health                                    # Check server status
-evalhub config set server http://localhost:8080    # Configure server URL
-evalhub providers list                            # List benchmark providers
-evalhub eval run --config eval.yaml               # Run evaluation from config
-evalhub eval status [JOB_ID] --watch              # Watch job status
-evalhub eval results JOB_ID                       # Get results
-evalhub collections list                          # List collections
-evalhub collections run --name "my-collection"    # Run a collection
-```
-
 ## Rules
 
-Modular instructions are in `.claude/rules/`. Read them — they cover:
-- `tutorial-structure.md` — two-level layout and file conventions
+Modular instructions are in `.claude/rules/`. They cover:
+- `tutorial-structure.md` — lesson directory conventions, file templates, principles
 - `coding-standards.md` — Python style for tutorial code
-- `evalhub-patterns.md` — EvalHub SDK/CLI APIs, config YAML, and patterns to use
+- `evalhub-patterns.md` — EvalHub SDK/CLI API patterns and code templates
 - `references.md` — where to find source code, docs, and articles
-- `lesson-content.md` — how to write README.md guides
+- `lesson-content.md` — how to write README.md lesson guides
+
+## Agent Workflow Rules
+
+1. **Syllabus first**: before creating or modifying a lesson, read `syllabus.md` to understand what belongs there.
+2. **Verify APIs**: before using any EvalHub API, read the SDK source at `/Users/lkellers/Projects/github/eval-hub/eval-hub-sdk/src/evalhub/` to confirm the class, method, and parameter names.
+3. **Self-contained lessons**: every lesson must work with just `uv sync && uv run python main.py`.
+4. **No structure duplication**: do not hardcode the tutorial directory tree in CLAUDE.md or rules files. The syllabus is the single source of truth for what lessons exist.
+5. **Check examples**: when implementing agent or RAG lessons, consult the example repositories listed above for working patterns.

@@ -10,6 +10,7 @@ This lesson introduces EvalHub — the open-source, framework-agnostic evaluatio
 ## Prerequisites
 
 - EvalHub server running locally (see `infra/README.md`)
+- LMStudio running with Gemma 4 E4B loaded (see L1-M1.2 for setup)
 - Python 3.10+ and `uv` installed
 
 ## Concepts

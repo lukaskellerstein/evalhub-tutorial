@@ -2,6 +2,9 @@ name: "Production Readiness"
 description: "Minimum quality bar for production deployment"
 category: "quality"
 tags: ["production", "quality-gate"]
+model:
+  url: "http://localhost:1234/v1"
+  name: "gemma-4-e4b"
 pass_criteria:
   threshold: 0.75
 benchmarks:

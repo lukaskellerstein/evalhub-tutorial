@@ -16,8 +16,8 @@ from evalhub.models.api import (
 )
 
 EVALHUB_URL = "http://localhost:8080"
-MODEL_URL = "http://localhost:8000/v1"
-MODEL_NAME = "my-model"
+MODEL_URL = "http://localhost:1234/v1"
+MODEL_NAME = "gemma-4-e4b"
 
 PR_WORKFLOW = textwrap.dedent("""\
     # .github/workflows/eval-pr.yaml

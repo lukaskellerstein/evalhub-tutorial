@@ -13,9 +13,9 @@ from evalhub.models.api import (
 )
 
 EVALHUB_URL = "http://localhost:8080"
-MODEL_URL = "http://localhost:8000/v1"
-BASELINE_MODEL = "my-model-v1"
-CHANGED_MODEL = "my-model-v2"
+MODEL_URL = "http://localhost:1234/v1"
+BASELINE_MODEL = "gemma-4-e4b"
+CHANGED_MODEL = "gemma-4-e4b"
 THRESHOLDS = {"mmlu": 0.65, "hellaswag": 0.60, "basic_probe": 0.90}
 
 

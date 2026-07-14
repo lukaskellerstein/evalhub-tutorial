@@ -11,6 +11,7 @@ Automating evaluations in CI/CD pipelines ensures every change is tested against
 
 - Completed: L2-M1.1 (EDD Workflow), L1-M2.1 (Your First Evaluation)
 - EvalHub server running (see `infra/README.md`)
+- LMStudio running locally with Gemma4-E4B model loaded (serving at `http://localhost:1234/v1`)
 - Familiarity with GitHub Actions or similar CI systems
 
 ## Concepts
@@ -56,8 +57,8 @@ The `eval.yaml` in this directory defines what to evaluate:
 ```yaml
 name: "ci-evaluation"
 model:
-  url: "${MODEL_URL}"
-  name: "${MODEL_NAME}"
+  url: "http://localhost:1234/v1"
+  name: "gemma-4-e4b"
 benchmarks:
   - id: mmlu
     provider_id: lm_evaluation_harness
@@ -105,7 +106,7 @@ L2-M1.2 — CI/CD Integration
 Step 1: Evaluation configuration (eval.yaml)
 ============================================================
   Loaded config: ci-evaluation
-  Model: ${MODEL_NAME} at ${MODEL_URL}
+  Model: gemma-4-e4b at http://localhost:1234/v1
   Benchmarks: mmlu, hellaswag
 
 ============================================================

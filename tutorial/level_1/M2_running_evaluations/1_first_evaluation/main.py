@@ -10,8 +10,8 @@ Equivalent CLI command:
 Equivalent eval.yaml (also included in this directory):
   name: "first-evaluation"
   model:
-    url: "http://localhost:8000/v1"
-    name: "my-model"
+    url: "http://localhost:1234/v1"
+    name: "gemma-4-e4b"
   benchmarks:
     - id: mmlu
       provider_id: lm_evaluation_harness
@@ -32,8 +32,8 @@ from evalhub.models.api import (
 )
 
 EVALHUB_URL = "http://localhost:8080"
-MODEL_URL = "http://localhost:8000/v1"
-MODEL_NAME = "my-model"
+MODEL_URL = "http://localhost:1234/v1"
+MODEL_NAME = "gemma-4-e4b"
 
 
 def check_server_health(client: SyncEvalHubClient) -> None:
